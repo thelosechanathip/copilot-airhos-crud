@@ -20,7 +20,80 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* AG Grid */
+/* --- ปรับ Quartz ให้ดูพรีเมียม เนี้ยบ นิ่ง --- */
+.ag-theme-quartz {
+  --ag-background-color: #ffffffee;        /* ขาวโปร่งเล็กน้อย */
+  --ag-foreground-color: #0f172a;
+  --ag-border-color: rgba(2, 6, 23, .08);
+
+  --ag-border-radius: 14px;
+  --ag-header-background-color: #ffffffee;
+  --ag-header-foreground-color: #0f172a;
+  --ag-header-height: 46px;
+
+  --ag-font-size: 14px;
+  --ag-grid-size: 6px;
+  --ag-row-border-color: rgba(2, 6, 23, .06);
+  --ag-row-border-width: 1px;
+
+  --ag-row-hover-color: rgba(2, 6, 23, .04);
+  --ag-selected-row-background-color: rgba(37, 99, 235, .12);
+
+  /* เส้นคั่นหัวตารางให้บางลง */
+  --ag-header-column-separator-display: block;
+  --ag-header-column-separator-color: rgba(2, 6, 23, .06);
+  --ag-header-column-separator-height: 50%;
+}
+
+/* การ์ดครอบ Grid ให้มีกรอบ/เงา สวยแบบ dashboard */
+.grid-card {
+  border: 1px solid rgba(2, 6, 23, .08);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, .06);
+  overflow: hidden; /* ให้ toolbar กับตารางเชื่อมกันเนียน */
+}
+
+/* Toolbar ติดบนการ์ด (เป็นส่วนหัวการ์ด) */
+.grid-toolbar {
+  display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  padding: 12px 14px;
+  background: #fffffff7;
+  border-bottom: 1px solid rgba(2, 6, 23, .06);
+}
+
+/* ช่องค้นหา + ปุ่ม ให้สูงเท่ากัน */
+.grid-toolbar .control {
+  height: 38px; border-radius: 10px; border: 1px solid rgba(2,6,23,.12);
+  padding: 0 10px; outline: none;
+}
+.grid-toolbar .control:focus { box-shadow: 0 0 0 3px rgba(37,99,235,.15); border-color: rgba(37,99,235,.35); }
+
+.btn {
+  height: 38px; padding: 0 12px; border-radius: 10px; font-weight: 600;
+  transition: transform .06s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-gray  { background:#eef2f7; color:#0f172a; }
+.btn-black { background:#111827; color:#fff; }
+.btn-blue  { background:#2563eb; color:#fff; }
+.btn-red   { background:#ef4444; color:#fff; }
+.btn-black:hover { background:#0b1220; }
+.btn-blue:hover  { background:#1d4ed8; }
+.btn-red:hover   { background:#dc2626; }
+
+/* Zebra แถว (ใช้ built-in class ของ AG Grid) */
+.ag-theme-quartz .ag-row-even { background: rgba(2,6,23,.015); }
+.ag-theme-quartz .ag-row-odd  { background: rgba(2,6,23,.035); }
+
+/* Pagination ให้เบาลง ไม่เทอะทะ */
+.ag-theme-quartz .ag-paging-panel {
+  border-top: 1px solid rgba(2,6,23,.06);
+  background: #ffffffee;
 }
